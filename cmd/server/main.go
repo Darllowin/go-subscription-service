@@ -32,7 +32,7 @@ import (
 // host localhost:8080
 // BasePath /
 func main() {
-	// Логи пишем в JSON — в Docker так удобнее собирать в лоинг-системы.
+	// Логи пишем в JSON
 	log := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))
 
 	cfg, err := config.Load()
@@ -48,7 +48,7 @@ func main() {
 	}
 	defer pool.Close()
 
-	// Накатываем миграции при старте — чтобы не забыть.
+	// Накатываем миграции при старте
 	if err := runMigrations(cfg.DatabaseURL, cfg.MigrationPath); err != nil {
 		log.Error("failed to run migrations", "error", err)
 		os.Exit(1)

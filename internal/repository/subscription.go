@@ -92,7 +92,6 @@ func (r *SubscriptionRepository) List(ctx context.Context, q *model.ListSubscrip
 		argIdx++
 	}
 	if q.ServiceName != nil && *q.ServiceName != "" {
-		// ILIKE — регистронезависимый поиск по подстроке
 		query += fmt.Sprintf(" AND service_name ILIKE $%d", argIdx)
 		args = append(args, "%"+*q.ServiceName+"%")
 		argIdx++
